@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Patient Dashboard</h2>
+  <h3>Doctors</h3>
+  <ul>
+    {% for d in doctors %}
+      <li>
+        Dr. {{ d.name }} ({{ d.specialization }})
+        <a href="{{ url_for('patient.book_appointment', doctor_id=d.id) }}">Book</a>
+      </li>
+    {% else %}
+      <li>No doctors available.</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Your Upcoming Appointments</h3>
+  <ul>
+    {% for a in appointments %}
+      <li>
+        Appt {{ a.id }} with Dr {{ a.doctor_id }} — {{ a.date }} {{ a.time }} — {{ a.status }}
+        <form style="display:inline" method="post" action="{{ url_for('patient.cancel_appointment', appointment_id=a.id) }}">
+          <button type="submit">Cancel</button>
+        </form>
+      </li>
+    {% else %}
+      <li>No appointments.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

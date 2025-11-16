@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book Appointment with Dr. {{ doctor.name }}</h2>
+
+<form method="POST">
+  <div class="mb-3">
+    <label>Date (YYYY-MM-DD)</label>
+    <input required type="date" name="date" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label>Time (HH:MM)</label>
+    <input required type="time" name="time" class="form-control">
+  </div>
+  <button class="btn btn-primary" type="submit">Book</button>
+  <a class="btn btn-secondary" href="{{ url_for('patient.dashboard') }}">Back</a>
+</form>
+{% endblock %}

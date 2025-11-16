@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Treatment for Appointment #{{ appointment.id }}</h2>
+
+<p><strong>Patient:</strong> {{ appointment.patient.name }} |
+<strong>Date:</strong> {{ appointment.date }} |
+<strong>Time:</strong> {{ appointment.time.strftime("%H:%M") }}</p>
+
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Diagnosis</label>
+    <textarea name="diagnosis" class="form-control" rows="3" required></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Prescription</label>
+    <textarea name="prescription" class="form-control" rows="2"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control" rows="2"></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Save Treatment</button>
+  <a class="btn btn-secondary" href="{{ url_for('doctor.dashboard') }}">Back</a>
+</form>
+{% endblock %}

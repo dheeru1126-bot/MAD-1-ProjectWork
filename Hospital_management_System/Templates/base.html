@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HMS</title>
+</head>
+<body>
+    <nav>
+      <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">HMS</a>
+      <!-- add other links if you want: -->
+      <!-- <a href="{{ url_for('auth.login') }}">Login</a> -->
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div style="color:red;">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

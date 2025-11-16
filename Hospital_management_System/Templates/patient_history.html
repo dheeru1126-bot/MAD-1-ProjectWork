@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Past Appointments & Treatments</h2>
+
+{% for a in appointments %}
+<div class="card mb-2 p-2">
+  <strong>Appointment #{{ a.id }}</strong> — Dr. {{ a.doctor.name }} — {{ a.date }} {{ a.time.strftime('%H:%M') }} — <em>{{ a.status }}</em>
+  {% if a.treatment %}
+  <div class="mt-2">
+    <strong>Diagnosis:</strong> {{ a.treatment.diagnosis }} <br>
+    <strong>Prescription:</strong> {{ a.treatment.prescription }} <br>
+    <strong>Notes:</strong> {{ a.treatment.notes }}
+  </div>
+  {% endif %}
+</div>
+{% else %}
+<p>No appointment history.</p>
+{% endfor %}
+{% endblock %}

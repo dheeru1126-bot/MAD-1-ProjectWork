@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Doctor Dashboard</h2>
+
+<h4>Upcoming Appointments</h4>
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.patient.name }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.time.strftime("%H:%M") }}</td>
+      <td>{{ a.status }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('doctor.update_status', appointment_id=a.id) }}" style="display:inline;">
+          <select name="status">
+            <option value="Booked" {% if a.status=='Booked' %}selected{% endif %}>Booked</option>
+            <option value="Completed" {% if a.status=='Completed' %}selected{% endif %}>Completed</option>
+            <option value="Cancelled" {% if a.status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+          </select>
+          <button type="submit" class="btn btn-sm btn-primary">Update</button>
+        </form>
+
+        <a class="btn btn-sm btn-success" href="{{ url_for('doctor.add_treatment', appointment_id=a.id) }}">Add Treatment</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No upcoming appointments.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
